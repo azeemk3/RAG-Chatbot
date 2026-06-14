@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAG Chatbot</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">R</div>
+          <div>
+            <strong>RAG Chatbot</strong>
+            <span>Document assistant</span>
+          </div>
+        </div>
+
+        <button id="newChat" class="new-chat">+ New chat</button>
+
+        <section class="upload-panel">
+          <label for="fileInput">Upload documents</label>
+          <input id="fileInput" type="file" multiple accept=".pdf,.docx,.txt" />
+          <button id="uploadButton">Index files</button>
+          <p id="uploadStatus" class="muted">PDF, DOCX, and TXT supported.</p>
+        </section>
+
+        <section>
+          <h2>Select document</h2>
+          <p id="selectedDocumentLabel" class="muted">Choose one document to start chatting.</p>
+          <ul id="documentList" class="document-list"></ul>
+        </section>
+      </aside>
+
+      <main class="chat">
+        <header class="chat-header">
+          <div>
+            <h1>Chat with one document</h1>
+            <p id="chatSubtitle">Select a document first, then ask questions grounded only in that file.</p>
+          </div>
+        </header>
+
+        <section id="messages" class="messages">
+          <div class="empty-state">
+            <div class="empty-icon">R</div>
+            <h2>Select a document to begin</h2>
+            <p>Answers will use only the selected document knowledge.</p>
+          </div>
+        </section>
+
+        <form id="chatForm" class="composer">
+          <textarea id="questionInput" rows="1" placeholder="Select a document first"></textarea>
+          <button id="sendButton" type="submit" aria-label="Send">&uarr;</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
